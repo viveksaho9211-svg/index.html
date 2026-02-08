@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Chocolate Day ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #3e2723, #6d4c41);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        .card {
+            background: rgba(0,0,0,0.4);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+            animation: pop 1.5s ease;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #ffccbc;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .heart {
+            font-size: 40px;
+            animation: beat 1s infinite;
+            margin: 15px 0;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            background: #ff4081;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.6);
+        }
+
+        button:hover {
+            background: #f50057;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .choco {
+            position: absolute;
+            font-size: 25px;
+            animation: fall 6s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 1;
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>🍫 Happy Chocolate Day 🍫</h1>
+        <div class="heart">❤️</div>
+        <p>
+            My Love 💕<br><br>
+            You are sweeter than chocolate,<br>
+            warmer than my favorite hug 🤗<br><br>
+            Every moment with you<br>
+            makes my life delicious 😘<br><br>
+            I love you forever 💖
+        </p>
+
+        <button onclick="alert('🍫💖 Sending you unlimited chocolates and kisses 😘')">
+            Click for a Surprise 🎁
+        </button>
+    </div>
+
+    <!-- Falling Chocolates -->
+    <script>
+        for (let i = 0; i < 20; i++) {
+            let choco = document.createElement("div");
+            choco.className = "choco";
+            choco.innerHTML = "🍫";
+            choco.style.left = Math.random() * 100 + "vw";
+            choco.style.animationDelay = Math.random() * 5 + "s";
+            document.body.appendChild(choco);
+        }
+    </script>
+
+</body>
+</html>
